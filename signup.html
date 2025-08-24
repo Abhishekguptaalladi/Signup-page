@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAStudymate - Signup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .signup-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      width: 360px;
+      text-align: center;
+    }
+    .signup-container h1 {
+      font-size: 22px;
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+    .signup-container h2 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .signup-container input, 
+    .signup-container select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .signup-container button {
+      width: 100%;
+      padding: 14px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    .signup-container button:hover {
+      background: #0056b3;
+    }
+    .message {
+      margin-top: 12px;
+      font-size: 14px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <h1>CAStudymate</h1>
+    <h2>Signup</h2>
+    <form id="signupForm">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="tel" name="mobile" placeholder="Mobile Number" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="text" name="state" placeholder="State" required>
+
+      <select name="level" required>
+        <option value="">Select Level</option>
+        <option value="Foundation">Foundation</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Final">Final</option>
+      </select>
+
+      <select name="attempt" required>
+        <option value="">Select Attempt</option>
+        <option value="January 2026">January 2026</option>
+        <option value="May 2026">May 2026</option>
+        <option value="September 2026">September 2026</option>
+      </select>
+
+      <button type="submit">Sign Up</button>
+      <div class="message" id="formMessage"></div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      let data = {};
+      formData.forEach((value, key) => data[key] = value);
+
+      // Placeholder: Replace with your Google Sheets or backend API endpoint
+      console.log("Form Data Submitted:", data);
+
+      document.getElementById("formMessage").innerText = "Signup submitted successfully!";
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
